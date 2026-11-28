@@ -34,7 +34,7 @@ The frontend can be previewed without Cloudflare. In that case, the practice bal
 5. The Worker is deployed to the account's `workers.dev` subdomain. Cloudflare Pages project `ballot-360` is configured from the GitHub `main` branch with `npm run build` and `dist` output. The frontend calls the Worker API at `https://ballot-360-api.charlesopaleke.workers.dev`; the Worker allows browser requests from `https://ballot-360.pages.dev`.
 6. Turnstile remains disabled. Configure its site and secret keys and test the challenge flow before enabling it for production.
 
-The Cloudflare Pages project and Worker API have been provisioned. The Pages project has not yet produced a confirmed deployment, and the live browser/API integration still requires verification. Do not treat the full ballot flow as production-ready until a successful Pages build, API health check and controlled duplicate-submission test are confirmed.
+Cloudflare Pages production deployment `645e5cbd-64a5-4433-a4d4-11c2f05d25bf` completed successfully on 28 November 2026. The production build and deploy stages both passed. The D1 schema was verified, and a controlled SQL test confirmed that a duplicate device receipt does not increment the aggregate tally. The public Worker health endpoint and browser-to-API CORS flow could not be externally verified from the deployment session; complete those checks before opening the ballot to public use.
 
 Do not deploy with placeholder database IDs or missing secrets. No production credentials belong in this repository.
 
