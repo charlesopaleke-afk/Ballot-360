@@ -22,12 +22,12 @@ Ballot 360 is educational. It is not affiliated with a political party or candid
 - Allow users to cast a simulated ballot without registration or login. This is a civic simulation, not an official vote or election result.
 
 ## No-login, one-vote anti-duplicate policy
-- Enforce one accepted simulated ballot per election contest and browser/device identifier, and one per public IP address.
-- Validate both restrictions on the server, not only in browser code; use Cloudflare Workers and atomic database uniqueness/transaction controls.
-- Derive a keyed hash of the IP address at the edge; do not store raw IP addresses in the vote table. Restrict access and define a short, documented retention period for anti-abuse hashes.
+- Enforce one accepted simulated ballot per election contest and first-party browser/device token.
+- Use IP only as a risk signal for rate limiting and abuse detection; never reject a ballot solely because another participant used the same public IP.
+- Validate device-token uniqueness on the server using Cloudflare Workers and atomic database constraints.
 - Generate a random first-party device token; do not use invasive device fingerprinting.
-- Explain that shared Wi-Fi/mobile carrier IPs may cause multiple people to appear as one address and may prevent another vote from that network. Provide a clear support/appeal path if a legitimate participant is blocked.
-- This is best-effort duplicate prevention, not proof of one human/one vote. Users can change devices, browsers or networks, and IPs may be shared or reassigned.
+- Use short-window IP rate limits and graduated bot/abuse checks for unusual bursts. Shared Wi-Fi, offices, schools and mobile-carrier NAT must not automatically block legitimate participants.
+- This is best-effort device-level duplicate prevention, not proof of one human/one vote. Users can clear browser storage or change devices.
 - Publish only aggregated results; never expose IP/device identifiers or individual ballot selections.
 
 ## Proposed MVP
