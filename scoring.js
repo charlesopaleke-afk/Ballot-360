@@ -1,0 +1,2 @@
+export const scoreLabel = score => score >= 85 ? "Democracy Defender" : score >= 65 ? "Civic Champion" : score >= 40 ? "Conscious Citizen" : "Learning in Progress";
+export const dimensionFromTag = tag => tag === "Integrity" ? "integrity" : tag === "Information literacy" ? "literacy" : tag === "Ballot secrecy" ? "integrity" : "safety";

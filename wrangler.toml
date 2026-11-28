@@ -1,0 +1,13 @@
+name = "ballot-360"
+main = "worker.js"
+compatibility_date = "2026-11-28"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ballot-360-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+TURNSTILE_ENABLED = "false"
+# Set DEVICE_TOKEN_SECRET and TURNSTILE_SECRET as encrypted Worker secrets.
+# Set TURNSTILE_SITE_KEY as a public variable only if Turnstile is enabled.
