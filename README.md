@@ -14,6 +14,22 @@ Ballot 360 is a nonpartisan, interactive civic education simulation designed to 
 
 Ballot 360 is educational. It is not affiliated with a political party or candidate, and its simulation results are not election forecasts or polling data.
 
+## Candidate information and simulated ballot
+- Present publicly verifiable presidential and governorship contestants for the relevant election cycle.
+- Prioritize INEC candidate lists/final notices and cross-check candidate identity, party affiliation and status against official party/candidate sources.
+- Display source links, retrieval/verification dates and a clear status (verified, pending verification, withdrawn/disqualified where officially confirmed).
+- Do not invent candidates, endorsements, manifestos or policy positions. Clearly distinguish official records from candidate-supplied claims and independent reporting.
+- Allow users to cast a simulated ballot without registration or login. This is a civic simulation, not an official vote or election result.
+
+## No-login, one-vote anti-duplicate policy
+- Enforce one accepted simulated ballot per election contest and browser/device identifier, and one per public IP address.
+- Validate both restrictions on the server, not only in browser code; use Cloudflare Workers and atomic database uniqueness/transaction controls.
+- Derive a keyed hash of the IP address at the edge; do not store raw IP addresses in the vote table. Restrict access and define a short, documented retention period for anti-abuse hashes.
+- Generate a random first-party device token; do not use invasive device fingerprinting.
+- Explain that shared Wi-Fi/mobile carrier IPs may cause multiple people to appear as one address and may prevent another vote from that network. Provide a clear support/appeal path if a legitimate participant is blocked.
+- This is best-effort duplicate prevention, not proof of one human/one vote. Users can change devices, browsers or networks, and IPs may be shared or reassigned.
+- Publish only aggregated results; never expose IP/device identifiers or individual ballot selections.
+
 ## Proposed MVP
 - Responsive landing page and onboarding.
 - Nigeria state and FCT selector.
