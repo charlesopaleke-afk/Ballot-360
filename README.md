@@ -31,10 +31,10 @@ The frontend can be previewed without Cloudflare. In that case, the practice bal
 2. `wrangler.toml` contains the provisioned D1 database ID.
 3. Cloudflare Worker `ballot-360-api` has been uploaded with the D1 binding and observability enabled.
 4. The Worker secret `DEVICE_TOKEN_SECRET` has been generated and stored as an encrypted Cloudflare secret; it is not committed to GitHub.
-5. The Worker is deployed to the account's `workers.dev` subdomain. The frontend still needs a Pages deployment and a same-origin `/api/*` connection (or a carefully configured API origin/CORS policy).
+5. The Worker is deployed to the account's `workers.dev` subdomain. Cloudflare Pages project `ballot-360` is configured from the GitHub `main` branch with `npm run build` and `dist` output. The frontend calls the Worker API at `https://ballot-360-api.charlesopaleke.workers.dev`; the Worker allows browser requests from `https://ballot-360.pages.dev`.
 6. Turnstile remains disabled. Configure its site and secret keys and test the challenge flow before enabling it for production.
 
-The Cloudflare API deployment was created successfully, but an external runtime health check could not be completed from this session. Do not treat the frontend or the full ballot flow as production-ready until the Pages build and API integration are verified.
+The Cloudflare Pages project and Worker API have been provisioned. The Pages project has not yet produced a confirmed deployment, and the live browser/API integration still requires verification. Do not treat the full ballot flow as production-ready until a successful Pages build, API health check and controlled duplicate-submission test are confirmed.
 
 Do not deploy with placeholder database IDs or missing secrets. No production credentials belong in this repository.
 
