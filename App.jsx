@@ -4,6 +4,7 @@ import { states } from "./states.js";
 import { scenarios } from "./scenarios.js";
 import { scoreLabel } from "./scoring.js";
 
+const API_BASE = "https://ballot-360-api.charlesopaleke.workers.dev";
 const getDeviceToken = () => {
  let token = localStorage.getItem("b360_device_token");
  if (!token) { const bytes = crypto.getRandomValues(new Uint8Array(32)); token = [...bytes].map(x => x.toString(16).padStart(2,"0")).join(""); localStorage.setItem("b360_device_token", token); }
@@ -25,7 +26,7 @@ function App() {
  const [turnstileToken,setTurnstileToken] = useState("");
  const completed = answers.length;
  const current = scenarios[scenarioIndex];
- useEffect(()=>{ fetch("/api/health").then(r=>r.ok?r.json():Promise.reject()).then(()=>{setApiStatus("connected");return fetch("/api/config");}).then(r=>r.ok?r.json():null).then(config=>{if(config?.turnstileEnabled&&config.turnstileSiteKey)setTurnstileSiteKey(config.turnstileSiteKey);}).catch(()=>setApiStatus("demo")); },[]);
+ useEffect(()=>{ fetch(`${API_BASE}/api/health`).then(r=>r.ok?r.json():Promise.reject()).then(()=>{setApiStatus("connected");return fetch(`${API_BASE}/api/config`);}).then(r=>r.ok?r.json():null).then(config=>{if(config?.turnstileEnabled&&config.turnstileSiteKey)setTurnstileSiteKey(config.turnstileSiteKey);}).catch(()=>setApiStatus("demo")); },[]);
  useEffect(()=>{
   if(!turnstileSiteKey || page!=="ballot") return;
   const renderWidget=()=>{const node=document.getElementById("turnstile-box");if(window.turnstile&&node&&!node.dataset.rendered){window.turnstile.render(node,{sitekey:turnstileSiteKey,callback:token=>setTurnstileToken(token), "expired-callback":()=>setTurnstileToken(""),"error-callback":()=>setTurnstileToken("")});node.dataset.rendered="true";}};
@@ -40,7 +41,7 @@ function App() {
   if (!ballotChoice) return;
   setBallotState("sending"); setNotice("");
   try {
-   const response = await fetch("/api/ballot",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({contestId:"presidential-demo",optionId:ballotChoice,deviceToken:getDeviceToken(),turnstileToken})});
+   const response = await fetch(`${API_BASE}/api/ballot`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({contestId:"presidential-demo",optionId:ballotChoice,deviceToken:getDeviceToken(),turnstileToken})});
    const data = await response.json();
    if (!response.ok) { if(response.status===429){setTurnstileToken("");if(window.turnstile)window.turnstile.reset();} throw new Error(data.error || "Unable to submit ballot."); }
    setBallotState("accepted"); setNotice(data.message);
