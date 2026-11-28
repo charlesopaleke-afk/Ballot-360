@@ -10,11 +10,16 @@ Ballot 360 is a nonpartisan civic education simulation for Nigerians. It helps p
 
 The first MVP implementation is now in the repository:
 - Responsive React/Vite single-page experience with root-level source files.
+- Playable Three.js 3D community world: create a local character, explore a fictional neighbourhood, walk with keyboard or touch controls, meet six interactive NPCs and complete branching civic-learning missions. Mission progress is saved locally in the browser; no login is required.
 - Overview, civic-learning scenarios, practice ballot and personal learning dashboard.
 - Fictional scenario characters/content and transparent scoring feedback.
 - Cloudflare Worker API foundation for ballot submission, aggregated results and health checks.
 - D1 schema for device-level duplicate prevention, aggregate-only ballot tallies and short-window IP risk counters.
 - No-login flow. IP is not a one-vote-per-network lock.
+
+## 3D community world
+
+The Greenfield neighbourhood is an original, fictional low-poly 3D environment built with Three.js. Players can create a character name and choose a character style, walk around the community, approach Tunde, Ada, Mama Bisi, Mr. Cashman, the Observer and the Peace Officer, then choose dialogue responses that affect mission completion and learning points. The environment is educational and nonpartisan; characters and incidents are fictional. Movement supports WASD/arrow keys and on-screen touch controls. Progress is stored in the current browser only. WebGL support and hardware acceleration are required for 3D rendering.
 
 ## Run locally
 
