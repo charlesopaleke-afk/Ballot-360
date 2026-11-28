@@ -28,13 +28,13 @@ function App() {
  const current = scenarios[scenarioIndex];
  useEffect(()=>{ fetch("/api/health").then(r=>r.ok?r.json():Promise.reject()).then(()=>{setApiStatus("connected");return fetch("/api/config");}).then(r=>r.ok?r.json():null).then(config=>{if(config?.turnstileEnabled&&config.turnstileSiteKey)setTurnstileSiteKey(config.turnstileSiteKey);}).catch(()=>setApiStatus("demo")); },[]);
  useEffect(()=>{
-  if(!turnstileSiteKey) return;
+  if(!turnstileSiteKey || page!=="ballot") return;
   const renderWidget=()=>{const node=document.getElementById("turnstile-box");if(window.turnstile&&node&&!node.dataset.rendered){window.turnstile.render(node,{sitekey:turnstileSiteKey,callback:token=>setTurnstileToken(token), "expired-callback":()=>setTurnstileToken(""),"error-callback":()=>setTurnstileToken("")});node.dataset.rendered="true";}};
   if(window.turnstile){renderWidget();return;}
   let script=document.querySelector("script[data-b360-turnstile]");
   if(!script){script=document.createElement("script");script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";script.async=true;script.defer=true;script.dataset.b360Turnstile="true";script.onload=renderWidget;document.head.appendChild(script);}
   else script.addEventListener("load",renderWidget);
- },[turnstileSiteKey]);
+ },[turnstileSiteKey,page]);
  const choose = choice => { setFeedback(choice); setAnswers(old=>[...old.filter(a=>a.id!==current.id),{id:current.id,score:choice.score,tag:current.tag}]); };
  const nextScenario = () => { setFeedback(null); setScenarioIndex(i=>(i+1)%scenarios.length); };
  const submitBallot = async () => {
