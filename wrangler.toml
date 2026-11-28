@@ -9,5 +9,7 @@ database_id = "REPLACE_WITH_D1_DATABASE_ID"
 
 [vars]
 TURNSTILE_ENABLED = "false"
+TURNSTILE_SITE_KEY = ""
 # Set DEVICE_TOKEN_SECRET and TURNSTILE_SECRET as encrypted Worker secrets.
-# Set TURNSTILE_SITE_KEY as a public variable only if Turnstile is enabled.
+# Add TURNSTILE_SITE_KEY as a public variable and set TURNSTILE_ENABLED = "true"
+# only after the Turnstile widget and server-side verification are configured.
