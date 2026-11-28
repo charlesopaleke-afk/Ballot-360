@@ -45,9 +45,12 @@ export default {
    if (!passed) return json({ error: "Security verification failed. Please try again." }, 403);
    const deviceHash = await hmac(deviceToken, env.DEVICE_TOKEN_SECRET);
    const receiptId = crypto.randomUUID();
-   const insert = await env.DB.prepare("INSERT INTO ballot_receipts(id,contest_id,device_hash) VALUES(?,?,?) ON CONFLICT(contest_id,device_hash) DO NOTHING").bind(receiptId, contestId, deviceHash).run();
+   const batch = await env.DB.batch([
+    env.DB.prepare("INSERT INTO ballot_receipts(id,contest_id,device_hash) VALUES(?,?,?) ON CONFLICT(contest_id,device_hash) DO NOTHING").bind(receiptId, contestId, deviceHash),
+    env.DB.prepare("INSERT INTO ballot_tallies(contest_id,option_id,votes) SELECT ?, ?, 1 WHERE changes() = 1 ON CONFLICT(contest_id,option_id) DO UPDATE SET votes=votes+1").bind(contestId, optionId)
+   ]);
+   const insert = batch[0];
    if (!insert.meta || insert.meta.changes !== 1) return json({ error: "This browser has already submitted a simulated ballot for this contest." }, 409);
-   await env.DB.prepare("INSERT INTO ballot_tallies(contest_id,option_id,votes) VALUES(?,?,1) ON CONFLICT(contest_id,option_id) DO UPDATE SET votes=votes+1").bind(contestId, optionId).run();
    return json({ accepted: true, message: "Your simulated ballot has been recorded. Thank you for participating." }, 201);
   }
   if (url.pathname === "/api/results" && request.method === "GET") {
