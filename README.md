@@ -40,7 +40,8 @@ Do not deploy with placeholder database IDs or missing secrets. No production cr
 
 - One accepted ballot per first-party browser/device token per contest, enforced server-side with a unique D1 constraint.
 - Receipt insertion and aggregate tally increment are executed as one D1 batch so the tally changes only when a new receipt is accepted.
-- IP is a short-window abuse/rate signal only. Shared Wi-Fi, offices, schools and carrier NAT are not treated as a single voter.
+- IP is a short-window abuse/rate signal only. More than 20 requests from one network in a ten-minute window triggers a Turnstile challenge when configured; it does not permanently disqualify that network. Shared Wi-Fi, offices, schools and carrier NAT are not treated as a single voter.
+- The Worker validates each contest and option against the enabled D1 option registry; arbitrary option IDs are rejected.
 - The Worker reads the connecting IP from Cloudflare request metadata, stores only a keyed HMAC for rate windows, and never stores raw IP alongside a ballot.
 - The device token is random and first-party; no invasive device fingerprinting or login is used.
 - The database stores a device receipt separately from aggregate option totals. Individual selections are not linked to device identifiers.
