@@ -93,7 +93,7 @@ export default function World3D({state="Ogun"}) {
     const p=player.position, k=keys.current;let dx=0,dz=0;
     if(k.ArrowUp||k.w)dz-=1;if(k.ArrowDown||k.s)dz+=1;if(k.ArrowLeft||k.a)dx-=1;if(k.ArrowRight||k.d)dx+=1;
     if(dx||dz){const len=Math.hypot(dx,dz);dx/=len;dz/=len;p.x=THREE.MathUtils.clamp(p.x+dx*.105,-22,22);p.z=THREE.MathUtils.clamp(p.z+dz*.105,-22,22);player.rotation.y=Math.atan2(dx,dz);}
-    player.position.y=Math.abs(Math.sin(Date.now()*.009))*(dx||dz?.045:0);
+    player.position.y=Math.abs(Math.sin(Date.now()*.009))*((dx||dz)?0.045:0);
     camera.position.lerp(new THREE.Vector3(p.x,p.y+8.4,p.z+11.5),.075);camera.lookAt(p.x,p.y+1,p.z-1.5);
     npcRefs.forEach((g,i)=>{g.rotation.y=Math.sin(Date.now()*.0007+i)*.09;});
     renderer.render(scene,camera);
@@ -112,7 +112,7 @@ export default function World3D({state="Ogun"}) {
  const release=(key)=>{keys.current[key]=false;};
  const styles={panel:{background:"rgba(13,39,32,.88)",color:"#f4f7ef",border:"1px solid rgba(255,255,255,.16)",borderRadius:14,backdropFilter:"blur(14px)",boxShadow:"0 12px 35px #142a2430"},button:{border:0,borderRadius:10,padding:"11px 14px",fontWeight:800,cursor:"pointer",minHeight:44}};
  return <section style={{padding:"22px clamp(12px,3vw,30px) 40px",maxWidth:1400,margin:"0 auto",color:"#173329"}}>
-  <div style={{display:"flex",justifyContent:"space-between",alignItems:"end",gap:12,flexWrap:"wrap",marginBottom:14}}><div><div style={{fontSize:10,fontWeight:900,letterSpacing:2,color:"#4d8965"}}>BALL0T 360 · COMMUNITY SIMULATOR</div><h1 style={{fontSize:"clamp(26px,4vw,42px)",letterSpacing:-1.5,margin:"7px 0 4px"}}>Welcome to Greenfield</h1><p style={{margin:0,color:"#6d7d73",fontSize:13}}>A fictional Nigerian neighbourhood · Learning context: {state}</p></div><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><span style={{background:"#e3eee4",padding:"9px 12px",borderRadius:30,fontSize:11,fontWeight:800}}>⭐ {score} learning points</span><span style={{background:"#e3eee4",padding:"9px 12px",borderRadius:30,fontSize:11,fontWeight:800}}>✓ {completed.length}/6 missions</span></div></div>
+  <div style={{display:"flex",justifyContent:"space-between",alignItems:"end",gap:12,flexWrap:"wrap",marginBottom:14}}><div><div style={{fontSize:10,fontWeight:900,letterSpacing:2,color:"#4d8965"}}>BALLOT 360 · COMMUNITY SIMULATOR</div><h1 style={{fontSize:"clamp(26px,4vw,42px)",letterSpacing:-1.5,margin:"7px 0 4px"}}>Welcome to Greenfield</h1><p style={{margin:0,color:"#6d7d73",fontSize:13}}>A fictional Nigerian neighbourhood · Learning context: {state}</p></div><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><span style={{background:"#e3eee4",padding:"9px 12px",borderRadius:30,fontSize:11,fontWeight:800}}>⭐ {score} learning points</span><span style={{background:"#e3eee4",padding:"9px 12px",borderRadius:30,fontSize:11,fontWeight:800}}>✓ {completed.length}/6 missions</span></div></div>
   <div style={{position:"relative",height:"min(70vh,680px)",minHeight:480,borderRadius:18,overflow:"hidden",background:"#9bb8aa",boxShadow:"0 22px 55px #173a2822",border:"1px solid #cbd9ce"}}>
    <canvas ref={canvasRef} style={{width:"100%",height:"100%",display:"block",touchAction:"none"}}/>
    <div style={{position:"absolute",top:14,left:14,padding:"12px 14px",...styles.panel,maxWidth:245}}><div style={{fontSize:9,letterSpacing:1.6,color:"#a9d4b6",fontWeight:900}}>YOUR CHARACTER</div><b style={{display:"block",marginTop:5}}>{playerName||"New resident"}</b><span style={{fontSize:10,color:"#c5d4c9"}}>{avatar} · Greenfield community</span></div>
