@@ -1,0 +1,263 @@
+# Ballot 360 — Product Blueprint
+
+## 1. Vision
+Create a civic education simulation that allows Nigerians to rehearse responsible election-day decisions in an engaging, accessible, nonpartisan digital experience.
+
+**Campaign tagline:** 36 States. One FCT. Millions of Decisions.
+
+**Campaign message:** The election is not just about the ballot. It's about the decisions you make before, during and after you vote.
+
+## 2. Objectives
+1. Increase awareness of vote buying and its risks.
+2. Teach practical ways to verify election-related information.
+3. Encourage safe responses to intimidation and threats.
+4. Reinforce ballot secrecy and independent voting.
+5. Promote peaceful participation and evidence-based accountability.
+6. Provide a transparent civic-learning activity dashboard.
+
+## 3. Audience
+- First-time voters
+- Young and returning voters
+- Community civic educators
+- General Nigerian citizens
+
+## 4. Nonpartisan safeguards
+- No real political parties, candidates, party logos or partisan endorsements in scenarios.
+- Fictional characters, polling locations and incidents.
+- No predictions about election results, turnout or vote share.
+- Clearly label dashboard figures as simulation or demo data until valid, documented real participation data exists.
+- Avoid profiling users by political opinion or inferring voting preferences.
+- Provide neutral educational references and safe, lawful options.
+- Explain that simulation scores measure in-game responses, not a person's real integrity or civic worth.
+
+## 5. Geographic experience
+Provide a Nigeria selector featuring all 36 states and the Federal Capital Territory (FCT). The user may choose a state to enter a fictional local context, with scenario language and setting adapted carefully without stereotyping any state, ethnic group, religion or community.
+
+States:
+Abia, Adamawa, Akwa Ibom, Anambra, Bauchi, Bayelsa, Benue, Borno, Cross River, Delta, Ebonyi, Edo, Ekiti, Enugu, Gombe, Imo, Jigawa, Kaduna, Kano, Katsina, Kebbi, Kogi, Kwara, Lagos, Nasarawa, Niger, Ogun, Ondo, Osun, Oyo, Plateau, Rivers, Sokoto, Taraba, Yobe, Zamfara — plus Federal Capital Territory (FCT).
+
+## 6. Main user journey
+1. **Welcome:** Introduce the purpose and nonpartisan nature of the simulation.
+2. **Select location:** Choose state or FCT.
+3. **Choose simulation:** Quick challenge or full journey.
+4. **Scenario:** Read the fictional situation and select a response.
+5. **Feedback:** Explain consequences and provide practical guidance.
+6. **Score:** Update skill-based scores and progress.
+7. **Report:** Present learning insights and suggestions.
+8. **Share:** Generate a shareable civic-learning card (without sensitive data).
+9. **Dashboard:** View aggregated simulation activity with demo-data disclosure.
+
+## 7. Scenario catalogue
+
+### Scenario 1 — The long queue
+You arrive at a polling unit and see a long queue. Some people are considering leaving.
+Choices should emphasize patience, lawful participation, accessibility, and obtaining information from trusted election officials.
+
+### Scenario 2 — The cash offer
+A fictional political agent offers money in exchange for your vote. Offer a selectable fictional amount: ₦2,000, ₦5,000, ₦10,000, ₦25,000 or ₦50,000.
+Possible responses:
+- Decline and leave calmly.
+- Avoid confrontation and disengage.
+- Seek safe, lawful reporting options.
+- Accept the offer (simulation feedback explains the risks and undermines the transactional choice).
+Do not encourage entrapment, confrontation or unsafe evidence gathering.
+
+### Scenario 3 — The moved polling unit rumor
+A viral message claims your polling unit has been relocated.
+Choices: share immediately, rely on the message, or verify through official election channels before sharing or acting.
+Teach source checking, timestamps and corroboration.
+
+### Scenario 4 — Intimidation
+A tense crowd threatens voters.
+Choices should prioritize personal safety, distance, non-confrontation, and appropriate lawful authorities or trusted reporting channels.
+
+### Scenario 5 — Ballot secrecy
+Someone asks you to reveal or photograph your ballot to prove how you voted.
+Teach the importance of independent choice and ballot secrecy; do not pressure the user to disclose voting preferences.
+
+### Scenario 6 — After the vote
+A rumor of manipulation circulates.
+Teach verification, calm communication, evidence preservation when safe, lawful complaint channels and peaceful conduct. Discourage vigilantism or inflammatory sharing.
+
+### Scenario 7 — Accessibility and inclusion
+A voter encounters a barrier affecting a person with a disability, older voter or someone needing assistance.
+Teach respectful, lawful, voter-centered support and the importance of asking rather than assuming.
+
+### Scenario 8 — A misleading result graphic
+A screenshot circulates with an unsupported claim.
+Teach reverse-checking the claim, consulting credible sources, context and responsible sharing.
+
+### Scenario 9 — Pressure from friends
+Friends insist that voting a certain way is proof of loyalty.
+Teach autonomy, respect, private decision-making and avoiding coercion.
+
+### Scenario 10 — Community peace
+After a contentious event, people are urged to retaliate or gather aggressively.
+Teach de-escalation, safety and lawful peaceful action.
+
+Scenarios may be expanded and adapted to state-selected fictional settings. Scenario content should be reviewed for accuracy, accessibility, neutrality and safety.
+
+## 8. Fictional characters
+- **Mr. Cashman:** Fictional vote-buying agent used to illustrate transactional pressure.
+- **Ada:** Informed voter who demonstrates source verification.
+- **Tunde:** First-time voter who asks questions and learns through scenarios.
+- **Mama Bisi:** Community voice representing everyday civic concerns (avoid stereotypes).
+- **Observer:** Guides lawful, evidence-based accountability.
+- **Peace Officer:** Reinforces safety and non-confrontation.
+
+Character names, dialogue and appearance should not imply real political actors or parties.
+
+## 9. Scoring model
+Track four dimensions:
+- **Integrity:** Independent decision-making and resistance to vote buying/coercion.
+- **Participation:** Engagement and lawful participation.
+- **Information literacy:** Verification and responsible sharing.
+- **Safety:** Non-confrontation and safety-first responses.
+
+Scores can be normalized to 0–100. Each choice should have transparent feedback explaining why the response was helpful, risky or incomplete. Avoid punitive or shaming language.
+
+Suggested overall labels (illustrative, not a judgment of the person):
+- Democracy Defender
+- Civic Champion
+- Conscious Citizen
+- Learning in Progress
+
+Avoid labels such as “Vulnerable Voter” that stigmatize users.
+
+## 10. Dashboard
+### National view
+- Total simulations completed (demo data until live data is available).
+- Average score by dimension.
+- Scenario completion rates.
+- Vote-buying response patterns.
+- Misinformation-verification response patterns.
+- Peaceful/safety-first response patterns.
+- Geographic participation display.
+
+### State view
+- Simulations completed for that state.
+- Dimension averages.
+- Popular scenario learning points.
+
+### Data integrity
+- Clearly disclose data origin and date.
+- Demo values must be visibly marked.
+- Avoid implying participant counts represent actual voters or election forecasts.
+- Aggregate privacy-preserving statistics only.
+- Do not publish small-group breakdowns that could expose individuals.
+- No political preference collection.
+
+## 11. UX / screens
+1. Landing / hero.
+2. About and how it works.
+3. State and FCT selection map.
+4. Scenario category selection.
+5. Scenario gameplay screen.
+6. Feedback and score animation.
+7. Progress / personal report.
+8. National dashboard.
+9. Civic education resources.
+10. Shareable score card.
+11. Privacy, methodology and disclaimer.
+12. Admin/content-management interface (future).
+
+## 12. Visual direction
+- Modern, welcoming, civic-tech aesthetic.
+- Nigeria-inspired but not party-coded colors; avoid partisan color palettes or logos.
+- Clear typography, mobile-first layout, accessible contrast and readable content.
+- Interactive Nigeria map.
+- Subtle animation, not distracting motion.
+- Scenario cards with prominent choices and clear feedback.
+- Share card designed for WhatsApp and social media.
+- Accessible navigation, keyboard support, reduced-motion option and screen-reader labels.
+
+## 13. Technical direction
+### Frontend
+- React
+- Tailwind CSS
+- Framer Motion (with reduced-motion support)
+- SVG/GeoJSON Nigeria map
+- Scenario data separated from gameplay logic
+
+### Core modules
+- State/FCT data
+- Scenario content
+- Character data
+- Scoring rules
+- Scenario progression
+- Dashboard aggregates
+- Share card
+- Educational resource links
+
+### Future backend
+- Cloudflare Workers
+- Cloudflare D1 for structured data, if needed
+- Server-side validation for submitted metrics
+- Content/admin authentication
+- Rate limiting and abuse prevention
+- Privacy-conscious analytics
+
+### Initial flat project structure (implementation may evolve)
+```
+Ballot-360/
+  index.html
+  package.json
+  vite.config.js
+  README.md
+  BLUEPRINT.md
+  src/
+    main.jsx
+    App.jsx
+    style.css
+    states.js
+    scenarios.js
+    characters.js
+    scoring.js
+    map.js
+    dashboard.js
+  public/
+    nigeria-map.svg
+```
+
+## 14. MVP roadmap
+### Phase 1 — Foundation
+- Landing page
+- Responsive layout
+- State/FCT selection
+- Introductory content
+
+### Phase 2 — Simulation
+- Scenario engine
+- 10–15 scenarios
+- Choice and feedback flow
+- Scoring and progress
+
+### Phase 3 — Dashboard
+- Mock data clearly disclosed
+- National and state views
+- Data visualizations
+
+### Phase 4 — Sharing and resources
+- Shareable report card
+- Civic education library
+- Official resource links
+
+### Phase 5 — Quality and launch
+- Accessibility testing
+- Mobile QA
+- Neutrality and content review
+- Privacy review
+- Performance testing
+- Deployment and monitoring
+
+## 15. Success measures
+- Scenario completion rate.
+- Improvement in information-verification choices after feedback.
+- User understanding of vote buying, ballot secrecy and safe reporting.
+- Accessibility and usability feedback.
+- Repeat engagement with civic learning content.
+
+These are educational product metrics, not election or political metrics.
+
+## 16. Disclaimer
+Ballot 360 is a nonpartisan civic education simulation. All scenarios and characters are fictional. Results and scores reflect simulated choices only and do not predict election outcomes, measure actual voter behavior or represent the opinions of any political party, candidate or election authority.
