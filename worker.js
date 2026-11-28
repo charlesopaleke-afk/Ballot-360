@@ -30,6 +30,8 @@ export default {
    if (![contestId, optionId, deviceToken].every(v => typeof v === "string" && v.length > 0 && v.length <= 160)) return json({ error: "Please provide a valid contest, option and browser token." }, 400);
    if (!/^[a-z0-9_-]+$/i.test(contestId) || !/^[a-z0-9_-]+$/i.test(optionId) || deviceToken.length < 24) return json({ error: "Invalid ballot data." }, 400);
    if (!env.DEVICE_TOKEN_SECRET) return json({ error: "Server security secret is not configured." }, 503);
+   const allowedOption = await env.DB.prepare("SELECT 1 AS allowed FROM ballot_options WHERE contest_id=? AND option_id=? AND enabled=1").bind(contestId, optionId).first();
+   if (!allowedOption) return json({ error: "That practice option is not currently available." }, 400);
    const ip = request.headers.get("cf-connecting-ip") || "";
    const now = Math.floor(Date.now() / 1000);
    const windowStart = Math.floor(now / 600) * 600;
