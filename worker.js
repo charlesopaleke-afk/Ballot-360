@@ -32,7 +32,11 @@ async function hmac(value, secret) {
   return hex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value)));
 }
 
-function isRateLimited(requestCount) {\n  return requestCount > RATE_LIMIT_REQUESTS;\n}\n\nasync function verifyTurnstile(token, ip, env) {
+export function isRateLimited(requestCount) {
+  return requestCount > RATE_LIMIT_REQUESTS;
+}
+
+export async function verifyTurnstile(token, ip, env) {
   if (env.TURNSTILE_ENABLED !== "true" || !token || !env.TURNSTILE_SECRET) return false;
 
   const body = new URLSearchParams({
@@ -53,7 +57,7 @@ function isRateLimited(requestCount) {\n  return requestCount > RATE_LIMIT_REQUE
   }
 }
 
-async function readBallotBody(request) {
+export async function readBallotBody(request) {
   const contentType = request.headers.get("content-type") || "";
   if (!/^application\/json(?:\s*;|\s*$)/i.test(contentType)) {
     return { error: "Content-Type must be application/json.", status: 415 };
