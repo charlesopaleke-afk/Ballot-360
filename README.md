@@ -2,63 +2,70 @@
 
 **36 States. One FCT. Millions of Decisions.**
 
-Ballot 360 is a nonpartisan, interactive civic education simulation designed to help Nigerians practice making informed, safe, peaceful, and independent decisions before, during, and after elections.
+Ballot 360 is a nonpartisan civic education simulation for Nigerians. It helps people practise informed, independent, safe and peaceful election-related decisions.
 
 > The election is not just about the ballot. It's about the decisions you make before, during and after you vote.
 
-## Purpose
-- Educate citizens about vote buying, misinformation, intimidation, voter participation, ballot secrecy, and peaceful civic engagement.
-- Simulate everyday election-related dilemmas using fictional characters and communities.
-- Encourage independent decision-making and responsible reporting.
-- Provide a nationwide civic-engagement dashboard across Nigeria's 36 states and the Federal Capital Territory (FCT).
+## Current build
 
-Ballot 360 is educational. It is not affiliated with a political party or candidate, and its simulation results are not election forecasts or polling data.
+The first MVP implementation is now in the repository:
+- Responsive React/Vite single-page experience with root-level source files.
+- Overview, civic-learning scenarios, practice ballot and personal learning dashboard.
+- Fictional scenario characters/content and transparent scoring feedback.
+- Cloudflare Worker API foundation for ballot submission, aggregated results and health checks.
+- D1 schema for device-level duplicate prevention, aggregate-only ballot tallies and short-window IP risk counters.
+- No-login flow. IP is not a one-vote-per-network lock.
 
-## Candidate information and simulated ballot
-- Present publicly verifiable presidential and governorship contestants for the relevant election cycle.
-- Prioritize INEC candidate lists/final notices and cross-check candidate identity, party affiliation and status against official party/candidate sources.
-- Display source links, retrieval/verification dates and a clear status (verified, pending verification, withdrawn/disqualified where officially confirmed).
-- Do not invent candidates, endorsements, manifestos or policy positions. Clearly distinguish official records from candidate-supplied claims and independent reporting.
-- Allow users to cast a simulated ballot without registration or login. This is a civic simulation, not an official vote or election result.
+## Run locally
 
-## No-login, one-vote anti-duplicate policy
-- Enforce one accepted simulated ballot per election contest and first-party browser/device token.
-- Use IP only as a risk signal for rate limiting and abuse detection; never reject a ballot solely because another participant used the same public IP.
-- Validate device-token uniqueness on the server using Cloudflare Workers and atomic database constraints.
-- Generate a random first-party device token; do not use invasive device fingerprinting.
-- Use short-window IP rate limits and graduated bot/abuse checks for unusual bursts. Shared Wi-Fi, offices, schools and mobile-carrier NAT must not automatically block legitimate participants.
-- This is best-effort device-level duplicate prevention, not proof of one human/one vote. Users can clear browser storage or change devices.
-- Publish only aggregated results; never expose IP/device identifiers or individual ballot selections.
+1. Install Node.js 20 or later.
+2. Run `npm install`.
+3. Run `npm run dev` and open the local URL Vite prints.
+4. Run `npm run build` to create the production build in `dist/`.
 
-## Proposed MVP
-- Responsive landing page and onboarding.
-- Nigeria state and FCT selector.
-- Interactive scenario engine (10–15 initial scenarios).
-- Vote-buying refusal and safe-response mini-game.
-- Misinformation and election-safety simulations.
-- Civic scoring and personal outcome report.
-- Mock national dashboard and state-level activity view.
-- Shareable result card.
-- Scenario/content management direction.
+The frontend can be previewed without Cloudflare. In that case, the practice ballot is explicitly marked as demo-only and no ballot is stored.
 
-## Core scoring dimensions
-- Integrity
-- Participation
-- Information literacy
-- Safety and peaceful engagement
+## Cloudflare setup (before live ballot submissions)
 
-Scores reflect choices within the simulation, not the user's real-world character.
+1. Create a Cloudflare D1 database named `ballot-360-db`.
+2. Apply `schema.sql` to that database with Wrangler.
+3. Replace the placeholder `database_id` in `wrangler.toml` with the real D1 database ID.
+4. Set the Worker secret `DEVICE_TOKEN_SECRET` to a long random secret using Wrangler secrets. Never commit it.
+5. Deploy the Worker and configure the frontend host so `/api/*` requests reach it.
+6. Turnstile is prepared as an optional risk-triggered control; configure its site and secret keys and test the challenge flow before enabling it for production.
 
-## Technology direction
-- React
-- Tailwind CSS
-- Framer Motion
-- Nigeria map using SVG/GeoJSON
-- JavaScript scenario and scoring engine
-- Cloudflare deployment, with Workers and D1 considered for server-side functionality and persistence
+Do not deploy with placeholder database IDs or missing secrets. No production credentials belong in this repository.
 
-## Documentation
-See [BLUEPRINT.md](./BLUEPRINT.md) for the product blueprint, gameplay flow, scenarios, scoring, dashboard and roadmap.
+## Anti-duplicate and privacy model
 
-## Status
-**Planning / blueprint stage.** No application implementation has begun.
+- One accepted ballot per first-party browser/device token per contest, enforced server-side with a unique D1 constraint.
+- Receipt insertion and aggregate tally increment are executed as one D1 batch so the tally changes only when a new receipt is accepted.
+- IP is a short-window abuse/rate signal only. Shared Wi-Fi, offices, schools and carrier NAT are not treated as a single voter.
+- The Worker reads the connecting IP from Cloudflare request metadata, stores only a keyed HMAC for rate windows, and never stores raw IP alongside a ballot.
+- The device token is random and first-party; no invasive device fingerprinting or login is used.
+- The database stores a device receipt separately from aggregate option totals. Individual selections are not linked to device identifiers.
+- Browser storage clearing or changing devices/browsers can bypass device-level limits. This is not identity verification and cannot guarantee one human/one vote.
+- Publish aggregate totals only. Never expose device hashes, IP hashes or individual ballot selections.
+
+## Candidate directory policy
+
+Candidate data must come from verifiable public records, prioritising INEC final candidate lists and official notices. Every record must carry source URLs, election cycle, contest/state, party, retrieval date, last-verified date and verification status. Never invent names, affiliations, manifestos, biographies, endorsements or photographs. Governorship contests are state-specific and may not share the presidential election date.
+
+The current practice ballot uses fictional sample options. It does not yet contain real candidate records.
+
+## Nonpartisan safeguards
+
+- All initial scenarios and characters are fictional.
+- The simulation is not an INEC service, official ballot, voter registration portal, certified result, poll or election forecast.
+- Dashboard metrics are personal learning progress or clearly marked demo data, not electorate statistics.
+- Scores describe choices inside the simulation, not a person's character or political views.
+- No NIN, BVN, phone number, email, voter card number or account is required to practise.
+
+## Core learning dimensions
+
+- Integrity and independent decision-making
+- Participation and civic engagement
+- Information literacy and verification
+- Safety and peaceful participation
+
+See [BLUEPRINT.md](./BLUEPRINT.md) for the complete product and content blueprint.
