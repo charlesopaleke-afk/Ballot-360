@@ -22,7 +22,7 @@ Create a civic education simulation that allows Nigerians to rehearse responsibl
 - General Nigerian citizens
 
 ## 4. Nonpartisan safeguards
-- No real political parties, candidates, party logos or partisan endorsements in scenarios.
+- Scenarios remain fictional and nonpartisan, but the simulated ballot may display real candidates and parties using verified public records. Do not imply endorsement or advocate for a candidate.
 - Fictional characters, polling locations and incidents.
 - No predictions about election results, turnout or vote share.
 - Clearly label dashboard figures as simulation or demo data until valid, documented real participation data exists.
@@ -35,6 +35,64 @@ Provide a Nigeria selector featuring all 36 states and the Federal Capital Terri
 
 States:
 Abia, Adamawa, Akwa Ibom, Anambra, Bauchi, Bayelsa, Benue, Borno, Cross River, Delta, Ebonyi, Edo, Ekiti, Enugu, Gombe, Imo, Jigawa, Kaduna, Kano, Katsina, Kebbi, Kogi, Kwara, Lagos, Nasarawa, Niger, Ogun, Ondo, Osun, Oyo, Plateau, Rivers, Sokoto, Taraba, Yobe, Zamfara — plus Federal Capital Territory (FCT).
+
+## 5A. Public candidate directory and simulated ballot
+The product includes a candidate information module for presidential and governorship contests in Nigeria.
+
+### Coverage
+- Presidential contestants for the selected election cycle.
+- Governorship contestants for each of Nigeria's 36 states and the relevant election cycle.
+- Make clear that governorship elections are state-specific and may not occur on the same date as the presidential election.
+
+### Source hierarchy and verification
+1. INEC official candidate lists, final lists, notices and election publications are the primary source for who is officially cleared to contest.
+2. Official party websites and candidate-controlled public channels may supplement biographies and policy/manifesto links, but must not override INEC status.
+3. Reputable Nigerian news organizations may be used for cross-checking and context, with direct citations.
+4. Every candidate record must include source URL(s), source type, date retrieved, last verified date, election cycle, contest/state, party and verification status.
+5. Never fabricate a candidate, party, manifesto, quote, photograph, endorsement or policy position. If a fact cannot be verified, label it unavailable or pending verification.
+6. Track withdrawals, court decisions and official corrections; preserve a dated update history. Do not describe a person as a confirmed contestant unless supported by the applicable official record.
+7. Candidate data is informational and must be presented consistently, without paid ranking or partisan preference.
+
+### Candidate profile fields
+- Full name as published by the authoritative source.
+- Party name and acronym as officially recorded.
+- Contest: President or Governor; state for governorship.
+- Official status and election cycle/date.
+- Public biography and policy/manifesto summary only where source material exists.
+- Source citations and last-verified timestamp.
+- Accessible image only where reuse rights/permissions are clear; otherwise use a neutral initials/avatar treatment.
+
+### Simulated voting flow
+- No account creation and no login gate.
+- User chooses presidential or governorship simulation; for governorship, chooses a state.
+- Show a neutral, consistently formatted candidate list and source links.
+- User makes a private simulated selection and submits once.
+- Clearly label every screen and result as a simulation; it is not an INEC ballot, official election, voter registration process or prediction.
+
+## 5B. No-login duplicate-vote prevention (device + IP)
+The requested rule is one accepted simulated ballot per election contest per browser/device identifier **and** per public IP address.
+
+### Enforcement design
+- Generate a cryptographically random first-party device token on first visit. Store only a derived keyed hash server-side; do not use invasive browser/device fingerprinting.
+- At the Cloudflare Worker edge, read the connecting client IP from Cloudflare's trusted request metadata. Do not trust a client-supplied IP header.
+- Compute a keyed HMAC of the normalized IP address using a server-side secret. Do not store raw IP addresses in the ballot database or logs.
+- Scope uniqueness to the election cycle and contest (presidential or a named state governorship contest).
+- Enforce unique constraints for (contest, device-token hash) and (contest, IP hash) in the database. Perform validation and ballot insert atomically so simultaneous requests cannot bypass the rule.
+- Return a clear neutral message if either key has already submitted a ballot. Do not reveal whether the device or IP matched another participant.
+- Keep anti-abuse hashes only as long as necessary for the simulation and publish the retention/deletion schedule. Protect secrets and restrict administrative access.
+- Provide a contact/appeal route for legitimate users blocked by shared networks. Any exception must be administered consistently and documented; do not silently bypass the stated rule.
+
+### Important limitations and user disclosure
+- This is best-effort duplicate prevention, not proof of one person/one vote. A person may evade it by changing devices, browsers or networks; IP addresses can also change or be shared.
+- A strict one-IP rule can block multiple legitimate people using the same household Wi-Fi, office network, school, public hotspot or mobile-carrier NAT. The interface must disclose this before voting and provide an appeal/help route.
+- Device tokens can be cleared or reset. Do not claim the mechanism makes duplicate voting impossible.
+- Never use this simulated poll to certify official results or make claims about the Nigerian electorate.
+
+### Privacy and ballot secrecy
+- Do not require names, phone numbers, email addresses, BVN, NIN, voter card numbers or login credentials to cast a simulated ballot.
+- Keep ballot choice separate from anti-abuse identifiers where technically feasible; publish aggregate totals only.
+- Never display or export raw IPs, device tokens or a person's individual candidate selection.
+- Publish a plain-language privacy notice describing IP hashing, device token use, purpose, retention, limitations and contact route.
 
 ## 6. Main user journey
 1. **Welcome:** Introduce the purpose and nonpartisan nature of the simulation.
@@ -197,27 +255,52 @@ Avoid labels such as “Vulnerable Voter” that stigmatize users.
 - Rate limiting and abuse prevention
 - Privacy-conscious analytics
 
-### Initial flat project structure (implementation may evolve)
+### Required flat root-level project structure
+All authored application files and static assets must live directly in the repository root. Do not create `src/`, `public/`, `components/`, `pages/`, `assets/` or other source subfolders.
+
 ```
 Ballot-360/
   index.html
   package.json
+  package-lock.json
   vite.config.js
+  wrangler.toml
   README.md
   BLUEPRINT.md
-  src/
-    main.jsx
-    App.jsx
-    style.css
-    states.js
-    scenarios.js
-    characters.js
-    scoring.js
-    map.js
-    dashboard.js
-  public/
-    nigeria-map.svg
+  App.jsx
+  main.jsx
+  styles.css
+  states.js
+  scenarios.js
+  characters.js
+  scoring.js
+  map.js
+  dashboard.js
+  candidates.js
+  candidate-sources.js
+  ballot.js
+  anti-duplicate.js
+  privacy.js
+  worker.js
+  schema.sql
+  nigeria-map.svg
+  logo.svg
+  _redirects
+  .gitignore
 ```
+
+Vite may generate a `dist/` build-output directory for deployment; it is generated output, not a source-code organization folder. Keep source files and authored assets at the root. Cloudflare Worker/D1 configuration and deployment details may be adjusted to the final hosting architecture without introducing source subfolders.
+
+## 13A. Candidate data and anti-duplicate implementation milestones
+- Define election-cycle and contest identifiers.
+- Import only official INEC candidate records and attach provenance metadata.
+- Add candidate source verification and a dated update workflow.
+- Implement no-login first-party device token generation.
+- Implement edge-side IP HMAC and privacy-conscious retention.
+- Add atomic database uniqueness checks for both device and IP per contest.
+- Test concurrent submissions, repeat attempts, cleared browser storage, changed IPs, shared Wi-Fi and mobile-carrier NAT.
+- Add user-facing disclosure, blocked-vote explanation and appeal route.
+- Confirm aggregate-only reporting and no exposure of individual ballot choices.
 
 ## 14. MVP roadmap
 ### Phase 1 — Foundation
