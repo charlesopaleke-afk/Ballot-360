@@ -32,7 +32,7 @@ async function hmac(value, secret) {
   return hex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value)));
 }
 
-async function verifyTurnstile(token, ip, env) {
+function isRateLimited(requestCount) {\n  return requestCount > RATE_LIMIT_REQUESTS;\n}\n\nasync function verifyTurnstile(token, ip, env) {
   if (env.TURNSTILE_ENABLED !== "true" || !token || !env.TURNSTILE_SECRET) return false;
 
   const body = new URLSearchParams({
@@ -136,7 +136,7 @@ export default {
           "SELECT request_count FROM ip_rate_windows WHERE ip_hash=? AND window_start=?"
         ).bind(ipHash, windowStart).first();
 
-        if (row && row.request_count > RATE_LIMIT_REQUESTS) {
+        if (row && isRateLimited(row.request_count)) {
           const challengePassed = await verifyTurnstile(turnstileToken, ip, env);
           if (!challengePassed) {
             return json({
