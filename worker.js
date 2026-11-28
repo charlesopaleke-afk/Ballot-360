@@ -1,4 +1,6 @@
-const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+const APP_ORIGIN = "https://ballot-360.pages.dev";
+const corsHeaders = { "access-control-allow-origin": APP_ORIGIN, "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type", "vary": "Origin" };
+const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { ...corsHeaders, "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 const hex = bytes => [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, "0")).join("");
 async function hmac(value, secret) {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -16,7 +18,7 @@ async function verifyTurnstile(token, ip, env) {
 export default {
  async fetch(request, env) {
   const url = new URL(request.url);
-  if (request.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": url.origin, "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type" } });
+  if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   if (url.pathname === "/api/health") return json({ ok: true, service: "Ballot 360 API", mode: "educational simulation" });
   if (url.pathname === "/api/config") return json({ turnstileEnabled: env.TURNSTILE_ENABLED === "true" && Boolean(env.TURNSTILE_SITE_KEY), turnstileSiteKey: env.TURNSTILE_ENABLED === "true" ? (env.TURNSTILE_SITE_KEY || null) : null });
   if (!env.DB) return json({ error: "Database is not configured yet." }, 503);
