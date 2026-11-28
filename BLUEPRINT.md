@@ -351,3 +351,78 @@ These are educational product metrics, not election or political metrics.
 
 ## 16. Disclaimer
 Ballot 360 is a nonpartisan civic education simulation. All scenarios and characters are fictional. Results and scores reflect simulated choices only and do not predict election outcomes, measure actual voter behavior or represent the opinions of any political party, candidate or election authority.
+
+---
+
+# Product Blueprint v2 — Connected civic simulation, voting practice and insight
+
+**Revision:** 28 November 2026
+
+## Product structure
+
+Ballot 360 has three connected experiences sharing one design system and learning model:
+
+1. **Ballot 360 World — Explore.** A fictional, playable Nigerian community in 3D. Players create a local character, explore community locations, meet six original fictional characters and complete branching civic-learning missions.
+2. **Ballot 360 Vote — Practise.** A guided, no-login educational ballot flow. The user chooses a clearly labelled fictional contest, reviews sample options, casts one simulated ballot per contest per first-party browser token, and receives a non-identifying confirmation.
+3. **Ballot 360 Insight — Understand.** An aggregate-only results view. Practice poll totals are calculated from accepted simulated ballots. A future collation tree will roll up verified source records from polling unit → ward → LGA → state → national.
+
+## Core principles
+
+- Nonpartisan, accessible, mobile-first and privacy-conscious.
+- Not INEC, voter registration, an official ballot, certified election results, an election forecast or a representative opinion poll.
+- Built-in options and contests are fictional sample data unless independently verified from official public sources.
+- No login, NIN, BVN, phone, email or voter-card number is required.
+- No individual ballot choice is stored beside the device receipt. Public results contain aggregate counts only.
+- Browser-token uniqueness is best-effort device/browser-level protection, not identity verification or a guarantee of one human/one vote.
+- IP is used only for short-window abuse controls; a shared IP never creates a permanent one-vote-per-network lock.
+
+## Contest and geography model
+
+The v2 registry supports presidential, governorship, Senate and House of Representatives contest types. Each record carries a stable contest ID, title, election cycle, optional state, geographic level and status (draft, open or closed). Only explicitly open contests accept ballots. Options are enabled per contest; unknown, disabled and closed contest/option combinations are rejected.
+
+The initial open contests are fictional national presidential and Ogun governorship demos. Their option labels are sample placeholders, never real candidates.
+
+The geographic hierarchy is National → State → Senatorial District / Federal Constituency → LGA → Ward → Polling Unit. A future data import must use official INEC boundary and polling-unit references where available. The hierarchy table is a structural foundation, not a claim that official geography has been loaded.
+
+## Vote integrity and privacy
+
+- First-party random browser token; server stores only keyed HMAC.
+- D1 unique constraint on (contest_id, device_hash).
+- Receipt insertion and tally increment remain an atomic D1 batch; tally changes only when a new receipt is inserted.
+- IP HMAC rate windows are short-lived risk controls, not voter identity.
+- Turnstile remains optional and disabled until its site/secret configuration and challenge flow are tested.
+- Results return enabled option labels, aggregate counts and percentages; they do not return receipts, device hashes or individual selections.
+
+## Insight and collation roadmap
+
+1. **Now:** per-contest aggregate simulated totals and percentages.
+2. **Next:** validated area records and contest-to-area assignments.
+3. **Then:** source submissions/results records with provenance, timestamps, verification state and correction history.
+4. **Then:** calculated roll-ups from polling unit to ward, LGA, state and national.
+5. **Finally:** discrepancy review, coverage indicators, public methodology and authenticated role-based administration.
+
+A roll-up must never count both a parent total and its child totals. Missing or unverified child areas must be visible; incomplete coverage must not be presented as a complete result.
+
+## Quality gates
+
+- API contract tests for health, config, contest list, ballot submit and results.
+- D1 tests for first ballot, duplicate, concurrent duplicate, distinct devices, same device across contests, disabled options and closed contests.
+- Results tests for zero totals, percentage rounding and privacy-safe responses.
+- Responsive browser QA, keyboard navigation, visible focus, reduced-motion support and mobile touch targets.
+- 3D QA for WebGL fallback, character creation, movement, NPC interaction, mission persistence and reset.
+- External browser verification of Pages and Worker before claiming public operation.
+
+## Delivery phases
+
+| Phase | Deliverable | Acceptance criteria |
+|---|---|---|
+| 1. Contest foundation | Registry, multiple fictional contests, open/closed validation, aggregate result API | Existing demo preserved; second contest isolated; duplicate guard works per contest |
+| 2. Guided ballot UX | Contest picker, review, confirmation and count | Contest selection; no login; clear demo labels; understandable errors |
+| 3. Insight collation | Geography records, provenance and hierarchical roll-up | Totals derive from child records; gaps and corrections visible |
+| 4. Admin governance | Protected admin console and audit log | Role-based writes; no public admin route |
+| 5. World expansion | Better animation, collision, audio, missions and accessibility | Playable on common mobile/desktop browsers with fallback |
+| 6. Verified public information | INEC-sourced candidate directory | Every real record carries source metadata and current verification state |
+
+## Flat repository rule
+
+All authored source files and assets remain at repository root. Do not add source subfolders such as src, public, components, pages or assets. Generated dist output is permitted. Preserve the existing React/Vite stack.
