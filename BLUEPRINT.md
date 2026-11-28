@@ -69,30 +69,36 @@ The product includes a candidate information module for presidential and governo
 - User makes a private simulated selection and submits once.
 - Clearly label every screen and result as a simulation; it is not an INEC ballot, official election, voter registration process or prediction.
 
-## 5B. No-login duplicate-vote prevention (device + IP)
-The requested rule is one accepted simulated ballot per election contest per browser/device identifier **and** per public IP address.
+## 5B. No-login duplicate-vote prevention (device token + IP risk controls)
+The product must prevent repeat simulated ballots from the same browser/device while avoiding blanket IP blocking that penalizes people sharing a network.
 
-### Enforcement design
-- Generate a cryptographically random first-party device token on first visit. Store only a derived keyed hash server-side; do not use invasive browser/device fingerprinting.
-- At the Cloudflare Worker edge, read the connecting client IP from Cloudflare's trusted request metadata. Do not trust a client-supplied IP header.
-- Compute a keyed HMAC of the normalized IP address using a server-side secret. Do not store raw IP addresses in the ballot database or logs.
+### Primary duplicate prevention — device token
+- Generate a cryptographically random first-party device token on first visit. Store it in first-party browser storage and send it with the ballot submission.
+- Store only a keyed hash of the token server-side; do not use invasive device fingerprinting.
 - Scope uniqueness to the election cycle and contest (presidential or a named state governorship contest).
-- Enforce unique constraints for (contest, device-token hash) and (contest, IP hash) in the database. Perform validation and ballot insert atomically so simultaneous requests cannot bypass the rule.
-- Return a clear neutral message if either key has already submitted a ballot. Do not reveal whether the device or IP matched another participant.
-- Keep anti-abuse hashes only as long as necessary for the simulation and publish the retention/deletion schedule. Protect secrets and restrict administrative access.
-- Provide a contact/appeal route for legitimate users blocked by shared networks. Any exception must be administered consistently and documented; do not silently bypass the stated rule.
+- Enforce a unique database constraint for (contest, device-token hash). Validate and insert atomically so simultaneous requests from the same device cannot both succeed.
+- If the device token has already submitted, show a clear message that this browser/device has already submitted a simulated ballot.
+- Explain that clearing browser storage or changing browsers/devices may bypass this control; it is not identity verification and cannot guarantee one human/one vote.
+
+### IP address — risk signal only, not a hard voting lock
+- At the Cloudflare Worker edge, read the connecting client IP from Cloudflare's trusted request metadata. Never trust a client-supplied IP header.
+- Use IP address for short-window rate limiting, suspicious burst detection and abuse investigation only.
+- Do not create a unique database constraint on IP address for ballots.
+- Do not reject a normal ballot merely because another person on the same public IP has voted.
+- Apply configurable, short-window thresholds and graduated controls to unusual request bursts (for example, temporary throttling, bot challenge or review), rather than a permanent one-vote-per-IP restriction.
+- Shared household Wi-Fi, offices, schools, public hotspots and mobile-carrier NAT must be expected cases. Many legitimate users can share one public IP.
+- If IP-derived abuse signals are stored, use a keyed HMAC where practical, keep a short documented retention period, restrict access and never store raw IPs in the ballot table or expose them in logs or dashboards.
+
+### Privacy, transparency and ballot secrecy
+- Do not require names, phone numbers, email addresses, BVN, NIN, voter card numbers or login credentials to cast a simulated ballot.
+- Keep ballot choice separate from device/risk identifiers where technically feasible; publish aggregate totals only.
+- Never display or export raw IPs, device tokens or a person's individual candidate selection.
+- Publish a plain-language privacy notice describing device token use, IP-based abuse controls, purpose, retention and limitations.
 
 ### Important limitations and user disclosure
-- This is best-effort duplicate prevention, not proof of one person/one vote. A person may evade it by changing devices, browsers or networks; IP addresses can also change or be shared.
-- A strict one-IP rule can block multiple legitimate people using the same household Wi-Fi, office network, school, public hotspot or mobile-carrier NAT. The interface must disclose this before voting and provide an appeal/help route.
-- Device tokens can be cleared or reset. Do not claim the mechanism makes duplicate voting impossible.
+- This is best-effort browser/device-level duplicate prevention, not proof of one person/one vote. A person may evade it by clearing storage or changing devices/browsers.
+- IP addresses can be shared or reassigned. Therefore IP is a rate-limiting and abuse-detection signal, not a unique voter identity.
 - Never use this simulated poll to certify official results or make claims about the Nigerian electorate.
-
-### Privacy and ballot secrecy
-- Do not require names, phone numbers, email addresses, BVN, NIN, voter card numbers or login credentials to cast a simulated ballot.
-- Keep ballot choice separate from anti-abuse identifiers where technically feasible; publish aggregate totals only.
-- Never display or export raw IPs, device tokens or a person's individual candidate selection.
-- Publish a plain-language privacy notice describing IP hashing, device token use, purpose, retention, limitations and contact route.
 
 ## 6. Main user journey
 1. **Welcome:** Introduce the purpose and nonpartisan nature of the simulation.
@@ -297,9 +303,10 @@ Vite may generate a `dist/` build-output directory for deployment; it is generat
 - Add candidate source verification and a dated update workflow.
 - Implement no-login first-party device token generation.
 - Implement edge-side IP HMAC and privacy-conscious retention.
-- Add atomic database uniqueness checks for both device and IP per contest.
+- Add an atomic database uniqueness check for device-token hash per contest.
+- Use IP-based short-window rate limiting and bot/abuse detection only; do not hard-block shared IPs.
 - Test concurrent submissions, repeat attempts, cleared browser storage, changed IPs, shared Wi-Fi and mobile-carrier NAT.
-- Add user-facing disclosure, blocked-vote explanation and appeal route.
+- Add user-facing disclosure explaining device-level limits and IP abuse controls.
 - Confirm aggregate-only reporting and no exposure of individual ballot choices.
 
 ## 14. MVP roadmap
