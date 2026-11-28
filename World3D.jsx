@@ -104,6 +104,7 @@ export default function World3D({state="Ogun"}) {
   } catch(e){setWebglError(true);return ()=>{alive=false;if(renderer)renderer.dispose();};}
  },[]);
 
+ useEffect(()=>{const player=worldRef.current?.player;if(player?.children?.[1]?.material){player.children[1].material.color.setHex(avatar==="Builder"?0x9a7447:avatar==="Student"?0x4f80a0:0x26714e);}},[avatar]);
  useEffect(()=>{const down=e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","w","a","s","d","W","A","S","D"].includes(e.key)){e.preventDefault();keys.current[e.key.toLowerCase().startsWith("arrow")?e.key:e.key.toLowerCase()]=true;}};const up=e=>{keys.current[e.key.toLowerCase().startsWith("arrow")?e.key:e.key.toLowerCase()]=false;};window.addEventListener("keydown",down);window.addEventListener("keyup",up);return()=>{window.removeEventListener("keydown",down);window.removeEventListener("keyup",up);};},[]);
  const start=()=>{const n=nameDraft.trim();if(!n)return;localStorage.setItem("b360_world_name",n);setPlayerName(n);setToast("Welcome, "+n+". Your first mission is waiting in the neighbourhood.");};
  const talk=()=>{if(!nearest)return;setDialogue(nearest);};
