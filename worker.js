@@ -21,6 +21,7 @@ export default {
   const url = new URL(request.url);
   if (request.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": url.origin, "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type" } });
   if (url.pathname === "/api/health") return json({ ok: true, service: "Ballot 360 API", mode: "educational simulation" });
+  if (url.pathname === "/api/config") return json({ turnstileEnabled: env.TURNSTILE_ENABLED === "true" && Boolean(env.TURNSTILE_SITE_KEY), turnstileSiteKey: env.TURNSTILE_ENABLED === "true" ? (env.TURNSTILE_SITE_KEY || null) : null });
   if (!env.DB) return json({ error: "Database is not configured yet." }, 503);
   if (url.pathname === "/api/ballot" && request.method === "POST") {
    let body;
@@ -38,11 +39,10 @@ export default {
     const row = await env.DB.prepare("SELECT request_count FROM ip_rate_windows WHERE ip_hash=? AND window_start=?").bind(ipHash, windowStart).first();
     if (row && row.request_count > 20) {
      const passed = await verifyTurnstile(turnstileToken, ip, env);
-     if (!passed) return json({ error: "We noticed an unusual burst of activity from this network. Please complete the security check and try again. People sharing this network are not automatically disqualified." }, 429);
+     if (!passed) return json({ error: "We noticed an unusual burst of activity from this network. Complete the security check and try again. People sharing this network are not automatically disqualified." }, 429);
     }
+    await env.DB.prepare("DELETE FROM ip_rate_windows WHERE window_start < ?").bind(windowStart - 86400).run();
    }
-   const passed = await verifyTurnstile(turnstileToken, ip, env);
-   if (!passed) return json({ error: "Security verification failed. Please try again." }, 403);
    const deviceHash = await hmac(deviceToken, env.DEVICE_TOKEN_SECRET);
    const receiptId = crypto.randomUUID();
    const batch = await env.DB.batch([
