@@ -5,7 +5,7 @@ compatibility_date = "2026-11-28"
 [[d1_databases]]
 binding = "DB"
 database_name = "ballot-360-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "0e846861-53cc-43d6-b056-1c5a3ba2d9d7"
 
 [vars]
 TURNSTILE_ENABLED = "false"
