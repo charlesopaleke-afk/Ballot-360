@@ -77,3 +77,17 @@ The current practice ballot uses fictional sample options. It does not yet conta
 - Safety and peaceful participation
 
 See [BLUEPRINT.md](./BLUEPRINT.md) for the complete product and content blueprint.
+
+## Blueprint v2 upgrade (28 November 2026)
+
+The product blueprint now defines three connected experiences: **World** (3D civic learning), **Vote** (multi-contest ballot practice) and **Insight** (aggregate results and future geographic collation). The v2 API adds an open-contest registry endpoint, rejects submissions to closed or unknown contests, and returns labelled aggregate totals with percentages. The D1 migration adds contest metadata and a national-to-polling-unit geography foundation while preserving existing ballot receipts and tallies.
+
+Apply the root-level migration-v2.sql file to the existing ballot-360-db D1 database before deploying the v2 Worker. The migration is additive. The new Ogun governorship contest is fictional and uses sample options, not real candidate information.
+
+New API contract:
+- GET /api/contests — open fictional contests and their geographic scope.
+- POST /api/ballot — validates open contest and enabled option before atomic receipt/tally handling.
+- GET /api/results?contest=contest-id — enabled option labels, aggregate votes, percentages and contest total.
+- GET /api/health — service health and API version.
+
+The geography table is a structural foundation only; official boundaries, polling-unit identifiers and certified results have not been imported. Ballot 360 remains an educational simulation, not an official election system.
