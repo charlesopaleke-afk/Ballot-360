@@ -11,7 +11,7 @@ const getDeviceToken = () => {
  if (!token) { const bytes = crypto.getRandomValues(new Uint8Array(32)); token = [...bytes].map(x => x.toString(16).padStart(2,"0")).join(""); localStorage.setItem("b360_device_token", token); }
  return token;
 };
-const navItems = [{id:"home",label:"Overview",icon:Compass},{id:"world",label:"3D community",icon:Gamepad2},{id:"learn",label:"Learn & practise",icon:BookOpen},{id:"ballot",label:"Practice ballot",icon:Vote},{id:"dashboard",label:"Activity dashboard",icon:BarChart3}];
+const navItems = [{id:"home",label:"Overview",icon:Compass},{id:"world",label:"3D community",icon:Gamepad2},{id:"learn",label:"Learn & practise",icon:BookOpen},{id:"ballot",label:"Vote & count",icon:Vote},{id:"dashboard",label:"Activity dashboard",icon:BarChart3}];
 function App() {
  const [page,setPage] = useState("home");
  const [state,setState] = useState("Ogun");
