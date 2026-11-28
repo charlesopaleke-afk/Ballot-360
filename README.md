@@ -27,12 +27,14 @@ The frontend can be previewed without Cloudflare. In that case, the practice bal
 
 ## Cloudflare setup (before live ballot submissions)
 
-1. Create a Cloudflare D1 database named `ballot-360-db`.
-2. Apply `schema.sql` to that database with Wrangler.
-3. Replace the placeholder `database_id` in `wrangler.toml` with the real D1 database ID.
-4. Set the Worker secret `DEVICE_TOKEN_SECRET` to a long random secret using Wrangler secrets. Never commit it.
-5. Deploy the Worker and configure the frontend host so `/api/*` requests reach it.
-6. Turnstile is prepared as an optional risk-triggered control; configure its site and secret keys and test the challenge flow before enabling it for production.
+1. Cloudflare D1 database `ballot-360-db` has been provisioned and `schema.sql` applied.
+2. `wrangler.toml` contains the provisioned D1 database ID.
+3. Cloudflare Worker `ballot-360-api` has been uploaded with the D1 binding and observability enabled.
+4. The Worker secret `DEVICE_TOKEN_SECRET` has been generated and stored as an encrypted Cloudflare secret; it is not committed to GitHub.
+5. The Worker is deployed to the account's `workers.dev` subdomain. The frontend still needs a Pages deployment and a same-origin `/api/*` connection (or a carefully configured API origin/CORS policy).
+6. Turnstile remains disabled. Configure its site and secret keys and test the challenge flow before enabling it for production.
+
+The Cloudflare API deployment was created successfully, but an external runtime health check could not be completed from this session. Do not treat the frontend or the full ballot flow as production-ready until the Pages build and API integration are verified.
 
 Do not deploy with placeholder database IDs or missing secrets. No production credentials belong in this repository.
 
