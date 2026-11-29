@@ -123,7 +123,13 @@ export default {
       const rows = await env.DB.prepare(
         "SELECT contest_id AS id,title,contest_type AS type,election_cycle AS cycle,state,status,geography_level AS geographyLevel FROM contests WHERE status='open' ORDER BY sort_order,title"
       ).all();
-      return json({ contests: rows.results || [], label: "Fictional educational contests only" });
+      const contests = await Promise.all((rows.results || []).map(async contest => {
+        const options = await env.DB.prepare(
+          "SELECT option_id AS id,label FROM ballot_options WHERE contest_id=? AND enabled=1 ORDER BY option_id"
+        ).bind(contest.id).all();
+        return { ...contest, options: options.results || [] };
+      }));
+      return json({ contests, label: "Fictional educational contests only" });
     }
 
     if (url.pathname === "/api/ballot" && request.method === "POST") {
